@@ -40,3 +40,11 @@ testem.log
 # System files
 .DS_Store
 Thumbs.db
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Claude Code local settings (project-level overrides, not the checked-in CLAUDE.md)
+.claude/settings.local.json
