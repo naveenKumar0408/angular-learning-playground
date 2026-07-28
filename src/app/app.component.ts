@@ -18,6 +18,9 @@ export class AppComponent {
     //this.title = 'Hi'; //Type '"Hi"' is not assignable to type '"Hello"'.
     this.title1 = 'Hi';
   }
+  ngoninit() {
+    this.increment();
+  }
   change() {
     //this.title = 'Test'; //Cannot assign to 'title' because it is a read-only property.
     //this.title1 = 'New';
