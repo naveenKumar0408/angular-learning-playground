@@ -1,0 +1,39 @@
+<p>{{String without quotes refer a property from TS Class so doesn't get printed in the UI}}</p>
+<p>
+  {{If a string has single 'then the entire text content within the string interpolaation is rendered in the UI with the opening and closing {{
+
+
+
+
+
+  }}}}
+</p>
+<p>
+  If a String value inside the interpolation has even ' ' then it throws an error when the compiler
+  parses
+</p>
+<p>{{ "String without quotes refer a property from TS Class so doesn't get printed in the UI" }}</p>
+<p>{{ 'String without quotes refer a property from TS Class so doesn't get printed in the UI' }}</p>
+
+<!-- Interpolation-->
+<h2>{{ title }}</h2>
+<p>Items : {{ cartItems.length }}</p>
+<p>{{ user?.displayName ?? 'Guest' }}</p>
+
+<!-- Property Binding-->
+<img [src]="avatarUrl" [alt]="user?.displayName" />
+<button [disabled]="isSubmitting">Save</button>
+<button [disabled]="this.isSubmittingSignalProperty()">Save Signal Button</button>
+<td [attr.colspan]="columnSpan">Cell</td>
+<div [class.active]="isActive">Profile</div>
+<div [style.color]="isError ? 'red' : 'green'">Status</div>
+
+<!-- Event Binding-->
+<button (click)="onSave()">Save</button>
+<button (click)="onSaveUsingSignal()">Save Signal</button>
+<button (click)="onButtonClick($event)">Click Me</button>
+<input (keyup.enter)="onEnterPressed()" />
+
+<!--Two Way Binding-->
+<input [(ngModel)]="username" placeholder="Enter User Name" />
+<p>Hello , {{ username }}</p>
