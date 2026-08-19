@@ -5,11 +5,13 @@ import { LifeCycleDemo } from './life-cycle-demo/life-cycle-demo';
 import { ParentDemo } from './component-communication/parent-demo/parent-demo';
 import { SignalsDemo } from './signals-demo/signals-demo';
 import { SignalsLabComponent } from './signals-lab/signals-lab';
+import { ContentProjectionSender } from './content-projection-sender/content-projection-sender';
+import { PipesDemo } from './pipes-demo/pipes-demo';
 
 @Component({
   selector: 'app-root',
-  // imports: [TemplateSyntax, ControlFlow, LifeCycleDemo, ParentDemo,SignalsDemo],
-  imports: [SignalsDemo, SignalsLabComponent],
+  // imports: [TemplateSyntax, ControlFlow, LifeCycleDemo, ParentDemo,SignalsDemo,SignalsLabComponent,ContentProjectionSender],
+  imports: [PipesDemo],
   templateUrl: './app.html',
   styleUrl: './app.scss',
 })
@@ -22,5 +24,17 @@ export class App {
   updateInputValue() {
     this.userIdDecoratorInput += 1;
     this.userIdSignalInput.set(this.userIdDecoratorInput);
+  }
+  onCardClick(): void {
+    console.log('Card Clicked');
+  }
+  onButtonClick(): void {
+    console.log(`without Event.stopPropogation On Button Clicked and Card Clicked events
+      will be fired on clicking the button`);
+  }
+  onButtonClick2(event: Event): void {
+    event.stopPropagation();
+    console.log(`with Event.stopPropogation Card elements event will not be fired on clicking the 
+      2nd button`);
   }
 }
